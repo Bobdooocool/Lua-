@@ -1,0 +1,99 @@
+-- 3 Minute Hacker Loading Screen (180 seconds)
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local PlayerGui = player:WaitForChild("PlayerGui")
+
+-- ScreenGui
+local gui = Instance.new("ScreenGui")
+gui.Name = "HackerLoadingScreen"
+gui.IgnoreGuiInset = true
+gui.ResetOnSpawn = false
+gui.Parent = PlayerGui
+
+-- Background
+local bg = Instance.new("Frame")
+bg.Size = UDim2.new(1, 0, 1, 0)
+bg.BackgroundColor3 = Color3.fromRGB(10, 10, 10)
+bg.Parent = gui
+
+-- Title Text
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0.2, 0)
+title.Position = UDim2.new(0, 0, 0.22, 0)
+title.Text = "Initializing Hack Client..."
+title.Font = Enum.Font.GothamBold
+title.TextSize = 38
+title.TextColor3 = Color3.fromRGB(0, 255, 120)
+title.BackgroundTransparency = 1
+title.Parent = bg
+
+-- Status Text
+local status = Instance.new("TextLabel")
+status.Size = UDim2.new(1, 0, 0.1, 0)
+status.Position = UDim2.new(0, 0, 0.36, 0)
+status.Text = "Bypassing anti-cheat..."
+status.Font = Enum.Font.Gotham
+status.TextSize = 22
+status.TextColor3 = Color3.fromRGB(200, 200, 200)
+status.BackgroundTransparency = 1
+status.Parent = bg
+
+-- Loading Bar Background
+local barBG = Instance.new("Frame")
+barBG.Size = UDim2.new(0.65, 0, 0.035, 0)
+barBG.Position = UDim2.new(0.175, 0, 0.5, 0)
+barBG.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+barBG.BorderSizePixel = 0
+barBG.Parent = bg
+
+-- Loading Bar Fill
+local barFill = Instance.new("Frame")
+barFill.Size = UDim2.new(0, 0, 1, 0)
+barFill.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+barFill.BorderSizePixel = 0
+barFill.Parent = barBG
+
+-- Percentage
+local percent = Instance.new("TextLabel")
+percent.Size = UDim2.new(1, 0, 0.08, 0)
+percent.Position = UDim2.new(0, 0, 0.56, 0)
+percent.Text = "0%"
+percent.Font = Enum.Font.Gotham
+percent.TextSize = 20
+percent.TextColor3 = Color3.fromRGB(255, 255, 255)
+percent.BackgroundTransparency = 1
+percent.Parent = bg
+
+-- Hacker Messages
+local messages = {
+	"Bypassing anti-cheat...",
+	"Injecting exploit modules...",
+	"Decrypting server packets...",
+	"Spoofing client identity...",
+	"Overriding security checks...",
+	"Establishing backdoor access...",
+	"Syncing hack network...",
+	"Gaining admin privileges..."
+}
+
+-- Loading Logic
+local totalTime = 180 -- 3 minutes
+local steps = 100
+
+for i = 1, steps do
+	barFill.Size = UDim2.new(i / steps, 0, 1, 0)
+	percent.Text = i .. "%"
+
+	-- Change hacker message every 10%
+	if i % 10 == 0 then
+		status.Text = messages[math.random(1, #messages)]
+	end
+
+	task.wait(totalTime / steps)
+end
+
+-- Done
+status.Text = "Access granted."
+task.wait(0.8)
+gui:Destroy()
